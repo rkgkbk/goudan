@@ -1,0 +1,13 @@
+# Local sessions, RPC keys, settings, logs and backups
+/accounts/
+/tasks/
+/key
+/ui-key
+*.json
+*.jsonl
+*.log
+/.backup-*/
+/.desktop-*/
+.env*
+.DS_Store
+node_modules/

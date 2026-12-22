@@ -1,0 +1,305 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Codex Manager · 账号管理</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:14px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums;--line:#e2e6ee;--mut:#697589;--ink:#192437;--bg:#f5f7fb;--box:white;--ac:#385ee9;--on:white;--low:#dc513d;--soft:#eaf0ff}
+svg{width:17px;height:17px;vertical-align:middle;flex-shrink:0}
+button,select,input{font:inherit;color:inherit;border:0;background:none;outline-offset:3px}
+button,select{cursor:pointer}
+button,.flex,.brand,.badge,.search,.id,.tools,nav,header,footer{display:flex;align-items:center;gap:9px}
+button,select,.search{min-height:38px;padding:0 13px;border:1px solid var(--line);border-radius:9px;background:var(--box);justify-content:center;font-size:13px;font-weight:500}
+button:hover,select:hover{border-color:var(--ac);color:var(--ac)}
+button.primary,.chosen{background:var(--ac);color:var(--on);border-color:var(--ac)}
+button.primary:hover{opacity:.85;color:var(--on)}
+button.icon{padding:0;width:38px}
+.plain{background:none;border-color:transparent;padding:0 5px}
+.between,header,footer{justify-content:space-between}
+.brand{font-size:19px;font-weight:680;letter-spacing:-.6px}
+.logo{background:var(--ac);color:var(--on);width:34px;height:34px;border-radius:11px;display:grid;place-items:center}
+.logo svg{width:23px;height:23px}
+h1,h2,p{margin:0}
+h1{font-size:30px;letter-spacing:-1px}
+h2{font-size:19px}
+small,.mut,footer{font-size:12px;color:var(--mut);font-weight:400}
+small{display:block;line-height:1.6}
+.badge{display:inline-flex;gap:5px;padding:4px 8px;background:var(--soft);color:var(--ac);font-size:11px;font-weight:600;border-radius:6px;white-space:nowrap}
+.badge svg{width:13px;height:13px}
+.avatar{display:grid;place-items:center;width:39px;height:39px;border-radius:12px;font-size:15px;font-weight:700;flex-shrink:0;background:var(--t);color:var(--c)}
+.id{gap:12px;text-align:left}
+.id b{font-size:15px}
+.id small{margin-top:3px}
+.id>div:last-child{min-width:0;overflow-wrap:anywhere}
+.search input{width:155px;min-width:0}
+.search svg{color:var(--mut)}
+.title{margin:32px 0 26px}
+.title p{margin-top:8px;color:var(--mut);font-size:13px}
+.tools{flex-wrap:wrap;margin:23px 0 16px}
+.grow{flex:1}
+.panel{border:1px solid var(--line);border-radius:16px;background:var(--box)}
+.bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin:7px 0}
+.bar i{display:block;height:100%;background:var(--ac);border-radius:inherit}
+.low{color:var(--low)!important}
+.low .bar i{background:var(--low)}
+.meter{min-width:0}
+.meter strong{font-size:16px}
+footer{margin-top:18px}
+.dot{width:7px;height:7px;background:#39b88b;border-radius:50%;display:inline-block}
+.status{display:flex;gap:7px;align-items:center;color:var(--mut);font-size:12px}
+main{max-width:1230px;margin:auto;padding:0 4% 104px}
+header{height:76px;border-bottom:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stat{padding:20px;gap:15px}
+.stat .avatar{width:45px;height:45px}
+.stat svg{width:22px;height:22px}
+.stat strong{display:block;font-size:23px;margin-top:3px}
+.tr{display:grid;align-items:center;grid-template-columns:1.85fr 1.2fr 1fr 1fr 1fr 36px;gap:24px;padding:19px 23px}
+.tr+.tr{border-top:1px solid var(--line)}
+.th{background:#f9fafd;color:var(--mut);font-size:12px;padding-block:13px}
+.table{overflow:hidden;box-shadow:0 3px 8px #24397004}
+.tr:not(.th):hover{background:#fafbff}
+.tr .meter small{font-size:11px}
+.tr .meter .mut{display:none}
+.tr .id{cursor:pointer}
+.tr .icon{border:none;background:none}
+.tr .when small{margin-top:4px}
+
+
+main{padding-bottom:32px}
+
+[hidden]{display:none!important}
+
+form,.actions,.agent,.extra{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+
+form,.extra{padding:18px 22px}
+
+form input{border:1px solid var(--line);background:#fff;min-width:120px;padding:10px;border-radius:8px;flex:1}
+
+#msg:not(:empty),#desktop:not(:empty){margin:16px 0;overflow-wrap:anywhere}
+
+#msg button{display:inline-flex}
+
+#msg a{color:var(--ac)}
+
+.stat{min-width:0}
+.stat>div{min-width:0}
+.stat strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.tr{grid-template-columns:minmax(0,1.85fr) minmax(0,1.18fr) 1fr 1fr .88fr 36px;gap:20px}
+
+.tr>div{min-width:0;overflow-wrap:anywhere}
+
+.entry+.entry{border-top:1px solid var(--line)}
+
+.entry .tr{cursor:pointer}
+.entry.selection .tr,.entry.selection .id{cursor:default}
+.entry.selection{background:#f3f6ff;border-bottom:1px solid var(--line)}
+
+.entry.open .tr{background:#f3f6ff}
+
+.extra{background:#fafbff;border-top:1px solid var(--line)}
+
+.extra>small,.agent{width:100%;overflow-wrap:anywhere}
+
+.agent button{margin-left:auto}
+
+.tr .icon{font-size:20px;letter-spacing:1px}
+
+.t0{background:#e2eaff;color:#355fe8}
+.t1{background:#ffebcf;color:#a65c14}
+.t2{background:#ecdeff;color:#7744c9}
+.t3{background:#cbf4e5;color:#138970}
+
+.warn{color:#b14320}
+.badge.warn{background:#fff0e5}
+.badge.ok{background:#dff8ee;color:#137453}
+
+progress{display:block;width:100%;height:6px;appearance:none;border:none;border-radius:9px;background:var(--line);margin:7px 0;overflow:hidden}
+
+progress::-webkit-progress-bar{background:var(--line)}
+
+progress::-webkit-progress-value{background:var(--ac);border-radius:9px}
+
+progress::-moz-progress-bar{background:var(--ac)}
+
+.low{--ac:var(--low)}
+
+button:disabled{opacity:.55;cursor:not-allowed}
+
+#list:empty{display:none}
+.empty{text-align:center;padding:30px;color:var(--mut)}
+
+@media(max-width:1000px){.tr{gap:12px;padding:15px;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 1fr 1fr .9fr 33px}
+}
+
+@media(max-width:800px){
+main{padding-inline:14px}
+header{height:65px}
+.brand{font-size:16px}
+.logo{width:29px;height:29px}
+.status,.hide{display:none}
+.title{margin:20px 0}
+h1{font-size:26px}
+
+.stats{gap:6px}
+.stat{padding:12px;display:block;border-radius:12px}
+.stat .avatar{display:none}
+.stat strong{font-size:17px}
+
+.tools{gap:6px}
+.search{flex:1;min-width:100px}
+.search input{width:100%}
+.tools .grow{display:none}
+select{max-width:142px}
+
+.tr{grid-template-columns:1fr 1fr 35px;gap:12px}
+.tr .id{grid-column:1/3}
+.tr .where{grid-column:1/4;display:flex;gap:9px}
+
+.tr .when{grid-column:1/4;display:flex;gap:8px;font-size:12px;color:var(--mut)}
+.tr .when:before{content:'最近登录'}
+.tr .when small{margin:0}
+
+.tr .icon{grid-column:3;grid-row:1}
+.tr .meter .mut{display:block}
+.tr .meter:nth-child(4){grid-column:2/4}
+.th{display:none}
+.extra{padding:14px}
+.agent button{margin-left:0}
+footer{flex-wrap:wrap}
+
+}
+
+</style><body><main>
+<header><div class="brand"><span class="logo"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-dog"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.25 16.25h1.5L12 17z" />
+  <path d="M16 14v.5" />
+  <path d="M4.42 11.247A13.2 13.2 0 0 0 4 14.556C4 18.728 7.582 21 12 21s8-2.272 8-6.444a11.7 11.7 0 0 0-.493-3.309" />
+  <path d="M8 14v.5" />
+  <path d="M8.5 8.5c-.384 1.05-1.083 2.028-2.344 2.5-1.931.722-3.576-.297-3.656-1-.113-.994 1.177-6.53 4-7 1.923-.321 3.651.845 3.651 2.235A7.5 7.5 0 0 1 14 5.277c0-1.39 1.844-2.598 3.767-2.277 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.45-2.239-2.5" />
+</svg>
+</span>狗蛋 <span class="mut hide">/　Codex Manager</span></div>
+<div class="flex"><span class="status" id="status">正在查询</span><button class="icon" id="refresh" aria-label="刷新额度" title="刷新额度"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-refresh-cw"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+  <path d="M21 3v5h-5" />
+  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+  <path d="M8 16H3v5" />
+</svg>
+</button>
+<button class="primary" id="add" aria-expanded="false"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-plus"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="M12 5v14" />
+</svg>
+添加账号</button></div></header>
+<div class="title"><h1>账号管理</h1><p>统一管理桌面账号与派工代理。</p></div>
+<label class="flex"><input type="checkbox" role="switch" id="autoDispatch" disabled>自动派工<span class="mut">所有项目 · 直接说任务即可，写任务会交给本机代理修改文件</span></label>
+<form hidden class="panel"><input aria-label="账号别名" placeholder="账号别名，例如 agent-a" maxlength="32" pattern="[一-鿿a-z0-9][一-鿿a-z0-9_\-]{0,31}" required autocomplete="off"><button>新增代理并登录</button><small>请在官方授权页核对账号，避免登录到其他工作区。</small></form>
+<div id="msg" role="status"></div><div id="desktop" role="status"></div>
+<div class="stats"><div class="panel stat flex"><span class="avatar t0"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-users"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+  <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+  <circle cx="9" cy="7" r="4" />
+</svg>
+</span><div><small>全部账号</small><strong id="total">—</strong></div></div><div class="panel stat flex"><span class="avatar t2"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-monitor"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="20" height="14" x="2" y="3" rx="2" />
+  <line x1="8" x2="16" y1="21" y2="21" />
+  <line x1="12" x2="12" y1="17" y2="21" />
+</svg>
+</span><div><small>当前工作区</small><strong id="current">—</strong></div></div><div class="panel stat flex"><span class="avatar t3"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-circle-check"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
+</svg>
+</span><div><small>可派工代理</small><strong id="eligible">—</strong></div></div></div>
+<div class="tools"><label class="search"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-search"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</svg>
+<input type="search" id="search" placeholder="搜索别名、邮箱、空间" aria-label="搜索账号"></label><span class="grow"></span><label class="flex">全局默认模型<select id="model" disabled><option>后台待更新</option></select></label><span id="modelStatus" role="status"></span><select aria-label="账号排序" id="sort"><option value="default">当前账号优先</option><option value="priority">调度优先级</option><option value="recent">登录时间 · 最新在前</option><option value="oldest">登录时间 · 最早在前</option><option value="asc">别名 · 升序</option><option value="desc">别名 · 降序</option></select></div>
+<div class="table panel"><div class="tr th"><span>账号 / 邮箱</span><span>工作空间</span><span>5 小时剩余</span><span>每周剩余</span><span>最近登录</span><span>操作</span></div>
+<div id="list"></div></div>
+<footer><span id="summary" role="status">正在查询账号…</span><span>每分钟刷新 · 本地时间</span></footer></main>
+<script src="/ui.js"></script></body></html>
